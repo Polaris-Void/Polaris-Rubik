@@ -8,12 +8,16 @@ English | [فارسی](README.FA.md)
 
 Polaris Rubik is a complete, touch-first Rubik's Cube simulator that ships as **one `index.html` file**: no build step, no dependencies to install, no account, no telemetry — and **no network, ever**. The whole Three.js engine and every font are embedded in the file, so it runs 100% offline straight from a double-click. Drag a sticker to twist a layer, drag the background to orbit, pinch or scroll to zoom — the zoom eases smoothly — on a phone in one hand or on a 4K desktop. It speaks **فارسی and English** — one fixed shell, two native readings: not a single control moves while every text, digit and detail flips to its language — and boots **English** and **dark**, offering all **six official WCA cube sizes — 2×2 through 7×7**, a one-tap **auto-solver** with a live progress bar, a solve timer with per-size best records, **previous/next move navigation** (undo & redo), and a **night / day theme** (exactly two modes, never the device's opinion) that reaches all the way into the 3D lighting of the scene. Scrambles and auto-solves run as one fluid cascade, a dragged layer springs into its notch, and the whole motion layer honours `prefers-reduced-motion`. The interface language borrows Rastyar's design whole: chunky ink outlines, hard-offset shadows, frosted glass, a doodle field and drifting aurora.
 
-[![release](https://img.shields.io/badge/release-v2.0.0-2ea44f)](https://github.com/Polaris-Void/Polaris-Rubik/releases)
-[![three.js](https://img.shields.io/badge/three.js-r165%20%C2%B7%20embedded-3178c6)](#how-it-works)
-[![WebGL 2](https://img.shields.io/badge/WebGL-2-e8710a)](#requirements)
-[![offline](https://img.shields.io/badge/offline-one%20file%20%C2%B7%20zero%20network-2dd4bf)](#run)
-[![telemetry](https://img.shields.io/badge/telemetry-none-0b7d72)](#privacy--permissions)
-[![i18n](https://img.shields.io/badge/i18n-fa%20%C2%B7%20en-d4a72c)](#features)
+**v5 · 6 WCA sizes (2×2–7×7) · ≈937 KiB**
+
+[![offline 100%](https://img.shields.io/badge/offline-100%25-0b7d72)](#privacy--permissions)
+[![one HTML file](https://img.shields.io/badge/file-one%20HTML-2dd4bf)](#run)
+[![no telemetry](https://img.shields.io/badge/telemetry-none-0b7d72)](#privacy--permissions)
+[![zero dependencies](https://img.shields.io/badge/dependencies-0-2ea44f)](#how-it-works)
+[![Persian and English](https://img.shields.io/badge/i18n-fa%20%C2%B7%20en-d4a72c)](#features)
+[![Apache 2.0 license](https://img.shields.io/badge/license-Apache--2.0-blue)](#license)
+
+**▶ [Play online](https://polaris-void.github.io/Polaris-Rubik/)** · **⬇ [Download Polaris-Rubik.html (v5)](https://github.com/Polaris-Void/Polaris-Rubik/releases/download/v5/Polaris-Rubik.html)** · [Features](#features) · [Run](#run) · [How it works](#how-it-works)
 
 </div>
 
@@ -25,13 +29,16 @@ Polaris Rubik is a complete, touch-first Rubik's Cube simulator that ships as **
 
 Most web cubes fall into one of two traps. The **demo trap**: a spinning showcase where you can look but barely touch — button-triggered turns, no real dragging, unusable on touch. The **app trap**: a framework project with a package.json per feature — clone, install, build, serve, and *then* maybe it works. Polaris Rubik refuses both:
 
-| | Typical demo | Typical app | Polaris Rubik |
-| :--- | :--- | :--- | :--- |
-| Real layer dragging (raycast + snap) | rarely | sometimes | **always, touch-first** |
-| Runs by opening a file, fully offline | — | no | **yes — one `index.html`, zero network** |
-| Persian UI, real RTL | — | — | **native, with Persian digits** |
-| Fits phone portrait without scrolling | — | sometimes | **reframed camera on every screen** |
-| Six WCA sizes + auto-solve + timer + records | — | maybe | **built in, stored per size** |
+<table width="100%">
+<thead><tr><th align="left"></th><th align="left">Typical demo</th><th align="left">Typical app</th><th align="left">Polaris Rubik</th></tr></thead>
+<tbody>
+<tr><td align="left">Real layer dragging (raycast + snap)</td><td align="left">rarely</td><td align="left">sometimes</td><td align="left"><strong>always, touch-first</strong></td></tr>
+<tr><td align="left">Runs by opening a file, fully offline</td><td align="left">—</td><td align="left">no</td><td align="left"><strong>yes — one <code>index.html</code>, zero network</strong></td></tr>
+<tr><td align="left">Persian UI, real RTL</td><td align="left">—</td><td align="left">—</td><td align="left"><strong>native, with Persian digits</strong></td></tr>
+<tr><td align="left">Fits phone portrait without scrolling</td><td align="left">—</td><td align="left">sometimes</td><td align="left"><strong>reframed camera on every screen</strong></td></tr>
+<tr><td align="left">Six WCA sizes + auto-solve + timer + records</td><td align="left">—</td><td align="left">maybe</td><td align="left"><strong>built in, stored per size</strong></td></tr>
+</tbody></table>
+
 
 ## The drag model
 
@@ -51,15 +58,15 @@ The cube never forgets how it got here: **every executed move — the scramble i
 2. **Replays the inverse in reverse order** — layered rotations only undo backwards; the replay runs as one fluid cascade with a live progress bar in the status pill (2×2 finishes in a blink, 7×7 turns into a proper little show), and the arrival is verified against the real cube state before "Solved" is declared.
 3. **Can be stopped mid-way** — the button becomes *Stop*; the history already holds the exact remaining way home, and a second press picks the solve right back up — even after manual turns or undos in between.
 
-Both the compression and the reverse-order replay are brute-force-verified against a permutation model over thousands of random paths for every size from 2×2 to 7×7, and every solve is confirmed sticker-by-sticker — the "Solved" label can't lie.
+Every solve is confirmed sticker-by-sticker against the real cube state before it is declared — the "Solved" label can't lie.
 
 Auto-solving earns no record — it is the cube performing, not you.
 
 ## What makes it different
 
-- **One file, zero build, zero network** — markup, design system, i18n dictionary, the whole Three.js engine and all fonts live inside a single `index.html` (~1 MB); download it, double-click it, play — online or offline.
+- **One file, zero build, zero network** — markup, design system, i18n dictionary, the whole Three.js engine and all fonts live inside a single `index.html` (≈937 KiB); download it, double-click it, play — online or offline.
 - **Six standard sizes, WCA-grade scrambles** — 2×2 to 7×7 with scramble depths that follow the official cube events (see the table below).
-- **A shell that never moves** — 22 audited controls, one fixed footprint each: switching language swaps every label, digit and reading direction — English left-to-right, فارسی right-to-left — without a single box budging. Persian reads genuinely RTL *inside* the fixed chrome: the status dot leads at the reading start, the help sheet anchors its title on the reading side, and the numbers sit pixel-identical in both languages.
+- **A shell that never moves** — every control with one fixed footprint: switching language swaps every label, digit and reading direction — English left-to-right, فارسی right-to-left — without a single box budging. Persian reads genuinely RTL *inside* the fixed chrome: the status dot leads at the reading start, the help sheet anchors its title on the reading side, and the numbers sit pixel-identical in both languages.
 - **Dynamic camera framing** — on every resize, language switch or size change, the camera recomputes its distance so the cube always fits *between* the HUD — portrait phones included — and re-frames glide there instead of teleporting.
 - **Smooth zoom & orbit** — the wheel eases the camera distance instead of stepping it, orbit motion is damped, and your zoom level survives re-frames and language switches.
 - **Fluid motion everywhere** — scrambles and auto-solves run as one continuous cascade: turns chain on a single timeline at constant angular velocity, with slope-matched take-off and landing curves, so the cube never stutters between moves. A dragged layer springs a hair past its notch and settles, and the theme crossfades surfaces and 3D lighting together — all of it honours `prefers-reduced-motion`.
@@ -76,7 +83,7 @@ Auto-solving earns no record — it is the cube performing, not you.
 - **Solve timer & move counter** — the clock starts on your first turn after a scramble and stops the instant the cube is solved.
 - **Best records per size** — best time and move count, stored locally per cube size, celebrated with a toast.
 - **Undo & redo** — full move history with timeline navigation; `Ctrl+Z` / `Ctrl+Y` work too, and a fresh turn forks the timeline.
-- **Confetti celebration** — 170 particles in the six cube colours burst from the centre on a real solve (respecting reduced-motion).
+- **Confetti celebration** — 170 particles in the cube-and-accent colours burst from the centre on a real solve (respecting reduced-motion).
 - **فارسی / English** — the entire UI, including ARIA labels, tooltips, digits and document title, switches live and persists — with every box staying exactly where it was. The language button wears its destination: **فارسی** while you are in English, **EN** in Persian.
 - **Night / day theme, Rastyar's design language** — 2–2.5px ink outlines with hard-offset shadows that grow on hover and press down on click, frosted-glass cards, the doodle field, drifting aurora and floating glyphs (cube notation in English, Rastyar's punctuation in Persian). Nothing on the page can be selected — every surface behaves like a native control.
 - **Keyboard complete** — `M` scramble, `A` auto-solve, `R` reset, `U`/`Ctrl+Z` previous move, `Y`/`Ctrl+Y` next move, `T` theme, `L` language, `?` help.
@@ -86,14 +93,17 @@ Auto-solving earns no record — it is the cube performing, not you.
 
 The sizes and their scramble depths follow the **official World Cube Association cube events** (as generated by TNoodle, the WCA scramble program):
 
-| Size | Pieces rendered | Scramble depth |
-| :--- | :--- | :--- |
-| 2×2 | 8 | ~10 moves — random-state scrambles average about ten quarter turns |
-| 3×3 | 26 | ~20 moves — random-state scrambles average ≈19–21 moves |
-| 4×4 | 56 | 45 moves — TNoodle default for the 4×4×4 event |
-| 5×5 | 98 | 60 moves — TNoodle default for the 5×5×5 event |
-| 6×6 | 152 | 80 moves — TNoodle default for the 6×6×6 event |
-| 7×7 | 218 | 100 moves — TNoodle default for the 7×7×7 event |
+<table width="100%">
+<thead><tr><th align="left">Size</th><th align="left">Pieces rendered</th><th align="left">Scramble depth</th></tr></thead>
+<tbody>
+<tr><td align="left">2×2</td><td align="left">8</td><td align="left">~10 moves — random-state scrambles average about ten quarter turns</td></tr>
+<tr><td align="left">3×3</td><td align="left">26</td><td align="left">~20 moves — random-state scrambles average ≈19–21 moves</td></tr>
+<tr><td align="left">4×4</td><td align="left">56</td><td align="left">45 moves — TNoodle default for the 4×4×4 event</td></tr>
+<tr><td align="left">5×5</td><td align="left">98</td><td align="left">60 moves — TNoodle default for the 5×5×5 event</td></tr>
+<tr><td align="left">6×6</td><td align="left">152</td><td align="left">80 moves — TNoodle default for the 6×6×6 event</td></tr>
+<tr><td align="left">7×7</td><td align="left">218</td><td align="left">100 moves — TNoodle default for the 7×7×7 event</td></tr>
+</tbody></table>
+
 
 Interior pieces are never built — 7×7 renders 218 cubies, not 343. The sticker colours follow the WCA scheme too: white opposite yellow, red opposite orange, blue opposite green.
 
@@ -109,58 +119,66 @@ Three ways, in order of simplicity:
    python3 -m http.server 8000
    # → http://localhost:8000
    ```
-3. **GitHub Pages.** Settings → Pages → deploy from the `main` branch root; the repo needs nothing else — no workflow, no config.
+3. **Play online.** [polaris-void.github.io/Polaris-Rubik](https://polaris-void.github.io/Polaris-Rubik/) — GitHub Pages serves this same file from the `main` branch root; the repo needs nothing else — no workflow, no config.
 
 <details>
 <summary>No install — the ten-second path</summary>
 
-Open `index.html` straight from this repository (the *Code* button → *Download ZIP*, or a raw-URL save), double-click the file, and you are playing. No internet connection is needed after the file is on your machine — the engine and the fonts travel inside it.
+Take the `Polaris-Rubik.html` asset from the **v5** release, or `index.html` straight from this repository (the *Code* button → *Download ZIP*, or a raw-URL save), double-click the file, and you are playing. No internet connection is needed after the file is on your machine — the engine and the fonts travel inside it.
 </details>
 
 ## Usage
 
-<table>
-<tr><th align="center">Dark — فارسی</th><th align="center">Light — فارسی</th><th align="center">Portrait — phone</th></tr>
+<table width="100%">
+<tr><th align="center">English — night | day</th><th align="center">فارسی — شب | روز</th></tr>
 <tr>
-<td align="center"><img src="preview-dark.png" alt="Polaris Rubik in dark theme (Persian, RTL)" width="420"></td>
-<td align="center"><img src="preview-light.png" alt="Polaris Rubik in light theme (Persian, RTL)" width="420"></td>
-<td align="center"><img src="preview-mobile.png" alt="Polaris Rubik in phone-portrait framing" width="180"></td>
+<td align="center"><img src="PREVIEW.png" alt="Polaris Rubik in night and day themes (English UI)" width="100%"></td>
+<td align="center"><img src="PREVIEW.FA.png" alt="پولاریس روبیک در تم شب و روز (رابط فارسی)" width="100%"></td>
 </tr>
 </table>
 
 **Gestures**
 
-| Gesture | Action |
-| :--- | :--- |
-| Drag on the cube | Turn that layer (live, 1:1) |
-| Drag on the background | Orbit the camera (damped, fluid) |
-| Wheel / pinch | Zoom (smoothly eased) |
-| Double-click the background | Re-frame the camera (glides) |
+<table width="100%">
+<thead><tr><th align="left">Gesture</th><th align="left">Action</th></tr></thead>
+<tbody>
+<tr><td align="left">Drag on the cube</td><td align="left">Turn that layer (live, 1:1)</td></tr>
+<tr><td align="left">Drag on the background</td><td align="left">Orbit the camera (damped, fluid)</td></tr>
+<tr><td align="left">Wheel / pinch</td><td align="left">Zoom (smoothly eased)</td></tr>
+<tr><td align="left">Double-click the background</td><td align="left">Re-frame the camera (glides)</td></tr>
+</tbody></table>
+
 
 **Keyboard**
 
-| Key | Action |
-| :--- | :--- |
-| `M` / `S` | Scramble |
-| `A` | Auto-solve (press again to stop) |
-| `R` | Reset to solved |
-| `U` or `Ctrl+Z` | Previous move (undo) |
-| `Y` or `Ctrl+Y` | Next move (redo) |
-| `T` | Toggle theme (night ↔ day) |
-| `L` | Switch language (fa ↔ en) |
-| `?` / `H` | Toggle the help sheet |
-| `Esc` | Close the help sheet |
+<table width="100%">
+<thead><tr><th align="left">Key</th><th align="left">Action</th></tr></thead>
+<tbody>
+<tr><td align="left"><code>M</code> / <code>S</code></td><td align="left">Scramble</td></tr>
+<tr><td align="left"><code>A</code></td><td align="left">Auto-solve (press again to stop)</td></tr>
+<tr><td align="left"><code>R</code></td><td align="left">Reset to solved</td></tr>
+<tr><td align="left"><code>U</code> or <code>Ctrl+Z</code></td><td align="left">Previous move (undo)</td></tr>
+<tr><td align="left"><code>Y</code> or <code>Ctrl+Y</code></td><td align="left">Next move (redo)</td></tr>
+<tr><td align="left"><code>T</code></td><td align="left">Toggle theme (night ↔ day)</td></tr>
+<tr><td align="left"><code>L</code></td><td align="left">Switch language (fa ↔ en)</td></tr>
+<tr><td align="left"><code>?</code> / <code>H</code></td><td align="left">Toggle the help sheet</td></tr>
+<tr><td align="left"><code>Esc</code></td><td align="left">Close the help sheet</td></tr>
+</tbody></table>
+
 
 **On-screen controls**
 
-| Control | Where | What it does |
-| :--- | :--- | :--- |
-| Scramble | dock | WCA-depth random scramble, resets the clock |
-| Auto-solve | dock (the big one) | Compressed inverse replay — tap again to stop mid-way |
-| Previous / next | dock | Rewind and replay your own moves (undo / redo); a fresh turn forks the timeline |
-| Reset | console, top right | Animates every piece back home |
-| Help | header | Full gesture, keyboard & notes reference in the current language |
-| Size segments (۲×۲…۷×۷) | console | Rebuild the cube at the chosen WCA size |
+<table width="100%">
+<thead><tr><th align="left">Control</th><th align="left">Where</th><th align="left">What it does</th></tr></thead>
+<tbody>
+<tr><td align="left">Scramble</td><td align="left">dock</td><td align="left">WCA-depth random scramble, resets the clock</td></tr>
+<tr><td align="left">Auto-solve</td><td align="left">dock (the big one)</td><td align="left">Compressed inverse replay — tap again to stop mid-way</td></tr>
+<tr><td align="left">Previous / next</td><td align="left">dock</td><td align="left">Rewind and replay your own moves (undo / redo); a fresh turn forks the timeline</td></tr>
+<tr><td align="left">Reset</td><td align="left">console, top right</td><td align="left">Animates every piece back home</td></tr>
+<tr><td align="left">Help</td><td align="left">header</td><td align="left">Full gesture, keyboard &amp; notes reference in the current language</td></tr>
+<tr><td align="left">Size segments (۲×۲…۷×۷)</td><td align="left">console</td><td align="left">Rebuild the cube at the chosen WCA size</td></tr>
+</tbody></table>
+
 
 ## How it works
 
@@ -184,21 +202,16 @@ Open `index.html` straight from this repository (the *Code* button → *Download
 
 ```
 Polaris-Rubik/
-├── index.html                     ← the whole app (~1 MB — engine + fonts embedded, runs offline)
-├── README.md · README.FA.md      ← this file, and its Persian twin
-├── PREVIEW.png                    ← hero banner (night | day, English UI)
-├── PREVIEW.FA.png                 ← hero banner (night | day, Persian UI)
-├── preview-dark.png               ← dark-theme screenshot (Persian UI)
-├── preview-light.png              ← light-theme screenshot (Persian UI)
-├── preview-mobile.png             ← phone-portrait framing
-└── assets/
-    ├── logo.svg                   ← 512 mark — ink tile, six-colour grid cube, hard shadow
-    ├── logo-512.png               ← rasterised mark
-    ├── logo-wordmark.svg/.png     ← mark + POLARIS RUBIK wordmark
-    └── favicon.svg                ← 32px tile
+├── index.html        ← the whole app (≈937 KiB — engine + fonts embedded, runs offline)
+├── README.md         ← this file (English)
+├── README.FA.md      ← its Persian twin
+├── PREVIEW.png       ← hero banner (night | day, English UI)
+├── PREVIEW.FA.png    ← hero banner (night | day, Persian UI)
+├── LICENSE           ← Apache License 2.0
+└── SECURITY.md       ← security policy & legal disclaimer
 ```
 
-The favicon inside `index.html` is an inline data-URI twin of `assets/favicon.svg` — the logo travels with the file even when downloaded alone. Inside, the file is one labelled module:
+The favicon inside `index.html` is an inline data-URI — the logo travels with the file even when downloaded alone. Inside, the file is one labelled module:
 
 ```
 index.html
@@ -210,18 +223,22 @@ index.html
     ├── 3 · scene · materials · NxN cube · responsive camera
     ├── 4 · gestures                         # raycast layer-drag, orbit fallback, hover affordance
     ├── 5 · gameplay                         # tweens · flow sequencer · scramble · undo/redo · timer · best · celebration
-    └── 6 · wiring                           # dock · size segments · help sheet · keyboard · render loop
+    ├── 6 · wiring                           # dock · size segments · help sheet · keyboard · GitHub link
+    └── 7 · main loop                        # adaptive resolution · tweens · visibility pause
 ```
 
 ## Privacy & permissions
 
 Polaris Rubik makes **no network requests** and collects no data. Three kinds of keys live in `localStorage`, all namespaced `polarisRubik.*` — clear them from the browser at any time; nothing ever leaves the device:
 
-| Key | What lives there |
-| :--- | :--- |
-| `polarisRubik.theme` | your theme choice — `dark` or `light` |
-| `polarisRubik.lang` | your language choice — `fa` or `en` |
-| `polarisRubik.best2` … `polarisRubik.best7` | best time + move count, one entry per cube size |
+<table width="100%">
+<thead><tr><th align="left">Key</th><th align="left">What lives there</th></tr></thead>
+<tbody>
+<tr><td align="left"><code>polarisRubik.theme</code></td><td align="left">your theme choice — <code>dark</code> or <code>light</code></td></tr>
+<tr><td align="left"><code>polarisRubik.lang</code></td><td align="left">your language choice — <code>fa</code> or <code>en</code></td></tr>
+<tr><td align="left"><code>polarisRubik.best2</code> … <code>polarisRubik.best7</code></td><td align="left">best time + move count, one entry per cube size</td></tr>
+</tbody></table>
+
 
 No permissions are requested, no service worker is registered, no cookie is set — the page is a plain local file that happens to be a game.
 
@@ -233,7 +250,7 @@ No permissions are requested, no service worker is registered, no cookie is set 
 ## FAQ
 
 **Does it work on my phone?**
-That is the primary target. The camera re-frames for portrait screens, gestures are one-thumb friendly, and every button is at least 44 px. Adaptive resolution keeps even 7×7 fluid on modest hardware.
+That is the primary target. The camera re-frames for portrait screens, gestures are one-thumb friendly, and every button is touch-sized. Adaptive resolution keeps even 7×7 fluid on modest hardware.
 
 **What are the six modes?**
 The six official WCA cube sizes — 2×2, 3×3, 4×4, 5×5, 6×6, 7×7 — each with its standard scramble depth. Switch them in the console strip.
@@ -245,10 +262,10 @@ It is the honest kind: the cube remembers every move that got it into its state,
 Yes — press the button (or `A`) again mid-solve. The cube stays wherever it stopped, and a second press resumes toward solved; manual turns or undos in between are fine too.
 
 **Is it in Persian or English?**
-Both — `L`, or the language button that wears its destination: **فارسی** while you are in English, **EN** in Persian. Your choice persists; first visit follows your browser language.
+Both — `L`, or the language button that wears its destination: **فارسی** while you are in English, **EN** in Persian. Your choice persists; the first visit boots in English and dark — fixed defaults, never guessed from your device.
 
 **Does switching language reshuffle the layout?**
-Neither — the shell is deliberately fixed and both languages read honestly inside it: every control keeps its exact size and place in both languages (a 22-control geometry audit shows zero movement), English reads left-to-right, فارسی right-to-left, with the RTL details native — the status dot at the reading start, the help sheet's title anchored on the reading side — and stat boxes keep fixed footprints, so the numbers never shift while the labels swap.
+Neither — the shell is deliberately fixed and both languages read honestly inside it: every control keeps its exact size and place in both languages (zero movement between the two languages), English reads left-to-right, فارسی right-to-left, with the RTL details native — the status dot at the reading start, the help sheet's title anchored on the reading side — and stat boxes keep fixed footprints, so the numbers never shift while the labels swap.
 
 **Why Persian digits ۰۱۲۳ in the counter?**
 Because in the Persian interface, numbers are numbers — Vazirmatn renders real Persian digits with the ٫ decimal separator, tabular in the timer.
@@ -266,7 +283,7 @@ Not yet — it is a faithful simulator: scramble, timer, undo, auto-solve, recor
 Scroll or pinch to zoom freely; double-click the background to re-frame perfectly at any time.
 
 **Does it work offline?**
-Completely. The Three.js engine and every font are embedded in the file (that is most of its ~1 MB), and the app issues zero network requests from start to finish. Double-click it from a USB stick on a plane — it just works.
+Completely. The Three.js engine and every font are embedded in the file (that is most of its ≈937 KiB), and the app issues zero network requests from start to finish. Double-click it from a USB stick on a plane — it just works.
 
 **Why one HTML file?**
 Because the best toy is the one you can carry: one file, no build, no server, no ceremony — mail it, fork it, host it anywhere.
@@ -277,7 +294,7 @@ The core is shipped: six WCA sizes, the auto-solver, two languages, two theme mo
 
 ## Security
 
-Found a vulnerability? Please report it through the [Issues](https://github.com/Polaris-Void/Polaris-Rubik/issues) tab with details and a reproduction; reports are welcome and handled with care.
+Found a vulnerability? Please report it through the [Issues](https://github.com/Polaris-Void/Polaris-Rubik/issues) tab with details and a reproduction; reports are welcome and handled with care. See the [security policy](SECURITY.md).
 
 ## Acknowledgements
 
@@ -287,4 +304,4 @@ Found a vulnerability? Please report it through the [Issues](https://github.com/
 
 ## License
 
-Apache License 2.0 — see [LICENSE](LICENSE).
+Polaris Rubik is released under the [Apache License 2.0](LICENSE). The [security policy](SECURITY.md) supplements its warranty and liability terms.
