@@ -25,6 +25,13 @@ Polaris Rubik is a complete, touch-first Rubik's Cube simulator that ships as **
 
 *Polaris* is the North Star — the fixed point in a turning sky. A scrambled 3×3 has 43,252,003,274,489,856,000 possible states; whatever the cube does, Polaris Rubik is the point that never spins away.
 
+
+## Dark & light
+
+Both themes, side by side — your choice, remembered.
+
+<p align="center"><img src="PREVIEW-THEMES.png" alt="Dark and light themes" width="100%"></p>
+
 ## Why another cube simulator?
 
 Most web cubes fall into one of two traps. The **demo trap**: a spinning showcase where you can look but barely touch — button-triggered turns, no real dragging, unusable on touch. The **app trap**: a framework project with a package.json per feature — clone, install, build, serve, and *then* maybe it works. Polaris Rubik refuses both:
