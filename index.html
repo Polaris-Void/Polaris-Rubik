@@ -318,12 +318,10 @@
 
   /* fixed footprints: these carry labels that change language —
      constant widths mean nothing shifts when the language flips */
-  #btnScramble{ min-width:132px; }
-  #timeVal{ min-width:66px; }
-  .stat b{ direction:ltr; unicode-bidi:isolate; }
 
   .stat{ display:flex; flex-direction:column; align-items:center; min-width:56px; }
   .stat b{
+    direction:ltr; unicode-bidi:isolate;
     font-size:clamp(16px,2.4vw,21px); font-weight:800; line-height:26px;
     font-variant-numeric:tabular-nums; white-space:nowrap; text-align:center;
   }
@@ -623,9 +621,6 @@
         <b id="langLabel" dir="auto">فارسی</b>
       </button>
       <button id="themeBtn" class="icon-btn" type="button">
-        <svg class="ico-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/>
-        </svg>
         <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
         </svg>
@@ -744,7 +739,7 @@
         <div class="table-scroll">
           <table>
             <tbody>
-              <tr><td data-i18n="n1">Sizes and scramble depths follow the official WCA cube events — 2×2 through 7×7.</td></tr>
+              <tr><td data-i18n="n1">Sizes are the six official WCA sizes (2×2–7×7); scramble lengths are close to official depths, but scrambles are random-move, not official WCA random-state scrambles.</td></tr>
               <tr><td data-i18n="n2">Rewinding your way back to solved earns no record; only a real solve after a real scramble counts.</td></tr>
               <tr><td data-i18n="n3">Best records are stored per cube size.</td></tr>
             </tbody>
@@ -1804,7 +1799,7 @@ const I18N = {
     g4: 'دابل‌کلیک روی پس‌زمینه — قاب‌بندی دوبارهٔ دوربین',
     kM: 'به‌هم‌ریختن', kA: 'حل خودکار مکعب', kR: 'بازنشانی', kU: 'برگرداندن آخرین حرکت',
     kY: 'جلو بردن حرکتِ برگردانده', kT: 'تغییر تم', kL: 'تغییر زبان', kQ: 'باز کردن راهنما',
-    n1: 'اندازه‌ها و عمق به‌هم‌ریزی مطابق رویدادهای رسمی مکعب (WCA) است — از ۲×۲ تا ۷×۷.',
+    n1: 'اندازه‌ها همان شش اندازهٔ رسمی WCA است (۲×۲ تا ۷×۷) و تعداد حرکت‌های به‌هم‌ریزی نزدیک به عمق رسمی است؛ اما خود به‌هم‌ریزی تصادفیِ حرکتی است، نه اسکرامبل رسمی حالت-تصادفی WCA.',
     n2: 'حل‌کردن با برگرداندنِ به‌هم‌ریزی رکورد نمی‌سازد؛ فقط حل واقعی بعد از به‌هم‌ریزی ثبت می‌شود.',
     n3: 'رکوردها برای هر اندازهٔ مکعب جدا ذخیره می‌شوند.',
     stSolved: 'حل شد', stScrambled: 'به‌هم‌ریخته',
@@ -1830,7 +1825,7 @@ const I18N = {
     g4: 'Double-click the background — re-frame the camera',
     kM: 'Scramble', kA: 'Auto-solve the cube', kR: 'Reset', kU: 'Undo last move',
     kY: 'Redo the undone move', kT: 'Toggle theme', kL: 'Toggle language', kQ: 'Open help',
-    n1: 'Sizes and scramble depths follow the official WCA cube events — 2×2 through 7×7.',
+    n1: 'Sizes are the six official WCA sizes (2×2–7×7) and scramble lengths are close to the official depths, but the scramble itself is random-move, not an official WCA random-state scramble.',
     n2: 'Rewinding your way back to solved earns no record; only a real solve after a real scramble counts.',
     n3: 'Best records are stored per cube size.',
     stSolved: 'SOLVED', stScrambled: 'SCRAMBLED',
@@ -1918,6 +1913,8 @@ themeBtn.addEventListener('click', () => {
 
 /* ---------- language ---------- */
 let setStatusLabel = () => {};    /* reassigned once state exists */
+let autoSolving = false;           /* declared early: applyLang must survive a WebGL boot failure */
+let layoutCamera = null;           /* assigned once the 3D scene exists */
 
 function applyLang(l) {
   lang = l;
@@ -1979,6 +1976,7 @@ try {
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
 } catch (err) {
   failEl.hidden = false;
+  try { applyLang(store.get('lang', lang) === 'fa' ? 'fa' : 'en'); applyTheme(); } catch (e) {}
   throw err;
 }
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -2243,7 +2241,7 @@ function animateLayout(L, dur = 560) {
   }, easeInOutCubic);
 }
 
-function layoutCamera(resetZoom = false, animated = false) {
+layoutCamera = function layoutCamera(resetZoom = false, animated = false) {
   const L = computeLayout(resetZoom);
   if (animated && !REDUCED) { animateLayout(L); return; }
   cancelCameraTween();
@@ -2256,7 +2254,7 @@ function layoutCamera(resetZoom = false, animated = false) {
   appliedDist = zoomCur;
   camera.aspect = L.aspect; camera.updateProjectionMatrix();
   controls.update();
-}
+};
 
 /* =====================================================================================
    4 · GESTURES — raycast layer-drag · orbit fallback · hover affordance
@@ -2266,6 +2264,7 @@ const ndc = new THREE.Vector2();
 const SNAP = Math.PI / 2;
 
 let activeDrag = null;      /* layer-drag in progress */
+const activePointers = new Set();   /* every pointer currently down on the canvas */
 let busy = false;          /* input locked during animations */
 
 const AXIS_VEC = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 1, 0), z: new THREE.Vector3(0, 0, 1) };
@@ -2291,7 +2290,9 @@ function setNDC(e) {
 
 /* --- gesture start: raycast the cubies --- */
 function startDrag(e) {
-  if (busy || e.button !== 0) return;
+  const firstPointer = activePointers.size === 0;
+  activePointers.add(e.pointerId);
+  if (busy || e.button !== 0 || !firstPointer || activeDrag) return;   /* 2nd finger never hijacks */
   setNDC(e);
   raycaster.setFromCamera(ndc, camera);
   const hits = raycaster.intersectObjects(cubies, false);
@@ -2300,6 +2301,7 @@ function startDrag(e) {
   const hit = hits[0];
   const normal = snapToAxis(hit.face.normal.clone().transformDirection(hit.object.matrixWorld));
   activeDrag = {
+    pointerId: e.pointerId,
     cubie: hit.object,
     normal,                                 /* clicked face = reference plane */
     hitPoint: hit.point.clone(),
@@ -2346,6 +2348,9 @@ function commitDrag(e) {
   });
 
   setBusy(true);
+  if (!timerRunning && scrambledOnce && cubeState === 'scrambled') {
+    timerRunning = true; timerStart = performance.now(); lastShown = 0;
+  }
   renderer.domElement.style.cursor = 'grabbing';
 }
 
@@ -2358,7 +2363,8 @@ function updateDrag(e) {
 }
 
 function endDrag(e) {
-  if (!activeDrag) return;
+  activePointers.delete(e.pointerId);
+  if (!activeDrag || e.pointerId !== activeDrag.pointerId) return;
   const d = activeDrag;
   activeDrag = null;
   try { renderer.domElement.releasePointerCapture(e.pointerId); } catch (err) {}
@@ -2386,7 +2392,7 @@ function endDrag(e) {
 
 renderer.domElement.addEventListener('pointerdown', startDrag);
 window.addEventListener('pointermove', (e) => {
-  if (activeDrag) {
+  if (activeDrag && e.pointerId === activeDrag.pointerId) {
     if (!activeDrag.committed) {
       const th = e.pointerType === 'touch' ? 16 : 12;              /* px before a drag counts */
       if (Math.hypot(e.clientX - activeDrag.sx, e.clientY - activeDrag.sy) > th) commitDrag(e);
@@ -2540,15 +2546,18 @@ function runMoveSequence(seq, hooks = {}) {
   });
 }
 
-/* solved = every sticker faces the world direction of its own colour */
+/* solved = every face is one uniform colour. A uniformly rotated cube
+   (all faces uniform, colours permuted — easy to reach on 2×2) IS solved. */
 function isSolved() {
+  const faceMat = new Map();
   for (const m of cubies) {
     for (let f = 0; f < 6; f++) {
       const mat = m.material[f];
       if (mat === matBlack) continue;
       _v.copy(FACE_DIRS[f]).applyQuaternion(m.quaternion);
-      const expected = MAT_BY_DIR.get(`${Math.round(_v.x)},${Math.round(_v.y)},${Math.round(_v.z)}`);
-      if (expected !== mat) return false;
+      const dir = `${Math.round(_v.x)},${Math.round(_v.y)},${Math.round(_v.z)}`;
+      if (faceMat.has(dir)) { if (faceMat.get(dir) !== mat) return false; }
+      else faceMat.set(dir, mat);
     }
   }
   return true;
@@ -2562,7 +2571,7 @@ let fullHistory = [];       /* every executed move — the auto-solver's map bac
 let cubeState = 'solved';
 let scrambledOnce = false;      /* a real scramble happened → records count */
 let timerRunning = false, timerStart = 0, timerValue = 0, lastShown = 0;
-let autoSolving = false, solveCancel = false;
+let solveCancel = false;
 
 function setStatus(state) {
   cubeState = state;
@@ -2625,7 +2634,8 @@ function checkState() {
 }
 
 /* ---------- scramble / undo / auto-solve / reset / size ---------- */
-/* scramble depths follow the WCA cube events (TNoodle defaults) */
+/* scramble lengths are close to official WCA depths, but this is a
+   random-move scramble — NOT an official WCA random-state scramble */
 const SCRAMBLE_SPEC = {
   2: { n: 10, d: 120 },   /* random-state ≤ ~11 */
   3: { n: 20, d: 100 },   /* random-state ~19–21 */
@@ -2642,7 +2652,8 @@ function generateScramble(count) {
     const axis = axes[(Math.random() * 3) | 0];
     const layer = layers[(Math.random() * layers.length) | 0];
     if (prev && prev.axis === axis && prev.layer === layer) continue;   /* no immediate repeats */
-    seq.push({ axis, layer, angle: (Math.random() < 0.5 ? -1 : 1) * SNAP });
+    const q = [-1, 1, 2][(Math.random() * 3) | 0];   /* quarter, quarter', half (180°) */
+    seq.push({ axis, layer, angle: q * SNAP });
     prev = { axis, layer };
   }
   return seq;
@@ -2652,10 +2663,11 @@ async function scramble() {
   setBusy(true);
   setStatus('scrambling');
   history = [];
-  fullHistory = [];
+  /* fullHistory is NOT cleared: scrambling an already-scrambled cube appends
+     to the exact path home, so auto-solve still reaches solved afterwards */
   redoStack = [];
   const spec = SCRAMBLE_SPEC[N];
-  const seq = generateScramble(spec.n).map((mv) => ({ axis: mv.axis, layer: mv.layer, angle: mv.angle, dur: spec.d }));
+  const seq = generateScramble(spec.n).map((mv) => ({ axis: mv.axis, layer: mv.layer, angle: mv.angle, dur: Math.round(spec.d * (Math.abs(mv.angle) > SNAP ? 1.5 : 1)) }));
   await runMoveSequence(seq, {
     onMove: (i) => fullHistory.push({ axis: seq[i].axis, layer: seq[i].layer, q: seq[i].angle / SNAP }),
   });
@@ -2719,9 +2731,7 @@ async function redo() {
    apply -mk first, then -mk-1, …, -m1. (Applying the inverses in forward
    order computes a commutator, not the identity.) compress() may shorten the
    path, but only inside a trailing run of same-axis turns — same-axis moves
-   commute with each other, so merging there is always safe. Both properties
-   are brute-force-verified against a permutation model (scripts/verify_solver.mjs,
-   thousands of random paths for N = 2…7, zero mismatches). */
+   commute with each other, so merging there is always safe. */
 const normQ = (q) => { q = ((q % 4) + 4) % 4; if (q === 3) q = -1; return q; };  /* {-1,0,1,2} */
 function compress(seq) {
   const out = [];
@@ -2756,6 +2766,8 @@ async function autoSolve() {
     return;
   }
   autoSolving = true;
+  scrambledOnce = false;                   /* any auto-solve help voids the record for this attempt */
+  history = []; redoStack = [];            /* undo must not replay a pre-solve player move afterwards */
   setBusy(true);                           /* updateHUD keeps btnAuto clickable */
   setStatus('solving');
   elSolveBar.hidden = false;
@@ -2869,6 +2881,11 @@ function celebrate() {
 let confetti = null;
 function burstConfetti() {
   if (REDUCED) return;
+  if (confetti) {   /* second celebration: retire the first burst, don't leak it */
+    scene.remove(confetti.points);
+    confetti.geo.dispose(); confetti.mat.dispose();
+    confetti = null;
+  }
   const n = 170;
   const pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
   const vels = [];
