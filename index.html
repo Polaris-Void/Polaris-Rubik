@@ -29,6 +29,9 @@
     d.dataset.theme = th;
     var lg = localStorage.getItem('polarisRubik.lang');
     if (lg !== 'fa' && lg !== 'en') lg = 'en';
+    /* deep link: ?lang=fa / #lang=fa (README links) wins over the saved language */
+    var q = new URLSearchParams(location.search).get('lang') || new URLSearchParams(location.hash.slice(1)).get('lang');
+    if (q === 'fa' || q === 'en') lg = q;
     d.lang = lg;
   } catch (e) {}
 })();

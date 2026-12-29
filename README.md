@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="PREVIEW.png" alt="Polaris Rubik — night and day themes side by side (English UI)" width="100%">
+<img src="PREVIEW.png" alt="Polaris Rubik — the 3D cube in the night (dark) theme (English UI)" width="100%">
 
 English | [فارسی](README.FA.md)
 
@@ -17,7 +17,7 @@ Polaris Rubik is a complete, touch-first Rubik's Cube simulator that ships as **
 [![Persian and English](https://img.shields.io/badge/i18n-fa%20%C2%B7%20en-d4a72c)](#features)
 [![Apache 2.0 license](https://img.shields.io/badge/license-Apache--2.0-blue)](#license)
 
-**▶ [Play online](https://polaris-void.github.io/Polaris-Rubik/)** · **⬇ [Download Polaris-Rubik.html (V6)](https://github.com/Polaris-Void/Polaris-Rubik/releases/download/V6/Polaris-Rubik.html)** · [Features](#features) · [Run](#run) · [How it works](#how-it-works)
+**▶ [Play online](https://polaris-void.github.io/Polaris-Rubik/#lang=en)** · **⬇ [Download Polaris-Rubik.html (V6)](https://github.com/Polaris-Void/Polaris-Rubik/releases/download/V6/Polaris-Rubik.html)** · [Features](#features) · [Run](#run) · [How it works](#how-it-works)
 
 </div>
 
@@ -126,7 +126,7 @@ Three ways, in order of simplicity:
    python3 -m http.server 8000
    # → http://localhost:8000
    ```
-3. **Play online.** [polaris-void.github.io/Polaris-Rubik](https://polaris-void.github.io/Polaris-Rubik/) — GitHub Pages serves this same file from the `main` branch root; the repo needs nothing else — no workflow, no config.
+3. **Play online.** [polaris-void.github.io/Polaris-Rubik](https://polaris-void.github.io/Polaris-Rubik/#lang=en) — GitHub Pages serves this same file from the `main` branch root; the repo needs nothing else — no workflow, no config.
 
 <details>
 <summary>No install — the ten-second path</summary>
@@ -137,10 +137,10 @@ Take the `Polaris-Rubik.html` asset from the **V6** release, or `index.html` str
 ## Usage
 
 <table width="100%">
-<tr><th align="center">English — night | day</th><th align="center">فارسی — شب | روز</th></tr>
+<tr><th align="center">English — night theme</th><th align="center">فارسی — تم شب</th></tr>
 <tr>
-<td align="center"><img src="PREVIEW.png" alt="Polaris Rubik in night and day themes (English UI)" width="100%"></td>
-<td align="center"><img src="PREVIEW.FA.png" alt="پولاریس روبیک در تم شب و روز (رابط فارسی)" width="100%"></td>
+<td align="center"><img src="PREVIEW.png" alt="Polaris Rubik in the night theme (English UI)" width="100%"></td>
+<td align="center"><img src="PREVIEW.FA.png" alt="پولاریس روبیک در تم شب (رابط فارسی)" width="100%"></td>
 </tr>
 </table>
 
@@ -212,8 +212,8 @@ Polaris-Rubik/
 ├── index.html        ← the whole app (≈939 KiB — engine + fonts embedded, runs offline)
 ├── README.md         ← this file (English)
 ├── README.FA.md      ← its Persian twin
-├── PREVIEW.png       ← hero banner (night | day, English UI)
-├── PREVIEW.FA.png    ← hero banner (night | day, Persian UI)
+├── PREVIEW.png       ← hero banner (night theme, English UI)
+├── PREVIEW.FA.png    ← hero banner (night theme, Persian UI)
 ├── PREVIEW-THEMES.png    ← dark/light themes side by side (English UI)
 ├── PREVIEW-THEMES.FA.png ← dark/light themes side by side (Persian UI)
 ├── LICENSE           ← Apache License 2.0

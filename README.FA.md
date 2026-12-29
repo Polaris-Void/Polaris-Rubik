@@ -1,6 +1,6 @@
 <div dir="rtl" align="center">
 
-<img src="PREVIEW.FA.png" alt="پولاریس روبیک — تم شب و روز، کنارِ هم (رابط فارسی)" width="100%">
+<img src="PREVIEW.FA.png" alt="پولاریس روبیک — مکعب سه‌بعدی در تم شب (تیره) (رابط فارسی)" width="100%">
 
 <div dir="ltr" align="center">
 
@@ -21,7 +21,7 @@
 [![فارسی و انگلیسی](https://img.shields.io/badge/i18n-fa%20%C2%B7%20en-d4a72c)](#features-fa)
 [![مجوز آپاچی ۲](https://img.shields.io/badge/license-Apache--2.0-blue)](#license-fa)
 
-**▶ [بازی آنلاین](https://polaris-void.github.io/Polaris-Rubik/)** · **⬇ [دانلود Polaris-Rubik.html (نسخهٔ ۶)](https://github.com/Polaris-Void/Polaris-Rubik/releases/download/V6/Polaris-Rubik.html)** · [ویژگی‌ها](#features-fa) · [اجرا](#run-fa) · [چطور کار می‌کند؟](#how-works-fa)
+**▶ [بازی آنلاین](https://polaris-void.github.io/Polaris-Rubik/#lang=fa)** · **⬇ [دانلود Polaris-Rubik.html (نسخهٔ ۶)](https://github.com/Polaris-Void/Polaris-Rubik/releases/download/V6/Polaris-Rubik.html)** · [ویژگی‌ها](#features-fa) · [اجرا](#run-fa) · [چطور کار می‌کند؟](#how-works-fa)
 
 </div>
 
@@ -136,7 +136,7 @@
    python3 -m http.server 8000
    # ← http://localhost:8000
    ```
-3. **بازی آنلاین.** [polaris-void.github.io/Polaris-Rubik](https://polaris-void.github.io/Polaris-Rubik/) — گیت‌هاب پیجز همین فایل را از ریشهٔ شاخهٔ `main` سرو می‌کند؛ ریپازیتوری هیچ چیز دیگری لازم ندارد — نه ورک‌فلو، نه کانفیگ.
+3. **بازی آنلاین.** [polaris-void.github.io/Polaris-Rubik](https://polaris-void.github.io/Polaris-Rubik/#lang=fa) — گیت‌هاب پیجز همین فایل را از ریشهٔ شاخهٔ `main` سرو می‌کند؛ ریپازیتوری هیچ چیز دیگری لازم ندارد — نه ورک‌فلو، نه کانفیگ.
 
 <details>
 <summary>بدون نصب — مسیر ده‌ثانیه‌ای</summary>
@@ -147,10 +147,10 @@
 ## استفاده
 
 <table dir="rtl" width="100%">
-<tr><th align="center">فارسی — شب | روز</th><th align="center">English — night | day</th></tr>
+<tr><th align="center">فارسی — تم شب</th><th align="center">English — night theme</th></tr>
 <tr>
-<td align="center"><img src="PREVIEW.FA.png" alt="پولاریس روبیک در تم شب و روز (رابط فارسی)" width="100%"></td>
-<td align="center"><img src="PREVIEW.png" alt="Polaris Rubik in night and day themes (English UI)" width="100%"></td>
+<td align="center"><img src="PREVIEW.FA.png" alt="پولاریس روبیک در تم شب (رابط فارسی)" width="100%"></td>
+<td align="center"><img src="PREVIEW.png" alt="Polaris Rubik in the night theme (English UI)" width="100%"></td>
 </tr>
 </table>
 
@@ -223,8 +223,8 @@ Polaris-Rubik/
 ├── index.html        ← کل اپ (≈۹۳۹KB — موتور و فونت‌ها تعبیه‌شده، آفلاین)
 ├── README.md         ← مستندات (انگلیسی)
 ├── README.FA.md      ← همین فایل، فارسی
-├── PREVIEW.png       ← بنر اصلی (شب | روز، رابط انگلیسی)
-├── PREVIEW.FA.png    ← بنر اصلی (شب | روز، رابط فارسی)
+├── PREVIEW.png       ← بنر اصلی (تم شب، رابط انگلیسی)
+├── PREVIEW.FA.png    ← بنر اصلی (تم شب، رابط فارسی)
 ├── PREVIEW-THEMES.png    ← تم شب و روز کنار هم (رابط انگلیسی)
 ├── PREVIEW-THEMES.FA.png ← تم شب و روز کنار هم (رابط فارسی)
 ├── LICENSE           ← مجوز آپاچی ۲٫۰
