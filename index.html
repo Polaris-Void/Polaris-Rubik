@@ -221,6 +221,9 @@
     position:fixed; top:0; inset-inline:0; z-index:10;
     display:flex; align-items:center; justify-content:space-between; gap:12px;
     padding:6px clamp(14px,3vw,26px);
+    padding-top:max(6px,env(safe-area-inset-top));
+    padding-left:max(clamp(14px,3vw,26px),env(safe-area-inset-left));
+    padding-right:max(clamp(14px,3vw,26px),env(safe-area-inset-right));
     background:var(--surface-2);
     -webkit-backdrop-filter:var(--glass-strong); backdrop-filter:var(--glass-strong);
     border-bottom:3px solid var(--ink);
@@ -273,7 +276,7 @@
 
   /* ---------- console: status + stats + size segments ---------- */
   #hudTop{
-    position:fixed; top:56px; left:50%; transform:translateX(-50%);
+    position:fixed; top:calc(56px + env(safe-area-inset-top)); left:50%; transform:translateX(-50%);
     z-index:9; width:max-content; max-width:min(94vw,720px);
     display:flex; flex-direction:column; align-items:center; gap:8px;
     pointer-events:none;
@@ -532,13 +535,13 @@
 
   /* ---------- responsive ---------- */
   @media (max-width:640px){
-    #topbar{ padding:5px 12px; }
+    #topbar{ padding:5px 12px; padding-top:max(5px,env(safe-area-inset-top)); padding-left:max(12px,env(safe-area-inset-left)); padding-right:max(12px,env(safe-area-inset-right)); }
     .brand h1{ font-size:14px; }
     .brand small{ font-size:8px; }
     .console{ gap:6px 14px; padding:7px 10px; }
     .stat{ min-width:48px; }
     .f2,.f5,.f6{ display:none; }
-    #hudTop{ top:54px; }
+    #hudTop{ top:calc(54px + env(safe-area-inset-top)); }
     #toasts{ bottom:112px; }
   }
   @media (max-width:420px){
@@ -546,7 +549,7 @@
     /* the longer "POLARIS RUBIK" wordmark: slightly smaller, and width:auto
        so an extreme squeeze ellipsises instead of colliding with the actions */
     .brand h1{ font-size:clamp(11px,3.5vw,14px); letter-spacing:0; width:auto; min-width:0; }
-    #topbar{ padding:5px 8px; }
+    #topbar{ padding:5px 8px; padding-top:max(5px,env(safe-area-inset-top)); padding-left:max(8px,env(safe-area-inset-left)); padding-right:max(8px,env(safe-area-inset-right)); }
     .header-actions{ gap:6px; }
     .logo-mark{ width:32px; height:32px; }
     .logo-mark svg{ width:26px; height:26px; }
@@ -557,7 +560,7 @@
     .btn--solve svg{ width:22px; height:22px; }
   }
   @media (max-height:520px){
-    #hudTop{ top:54px; }
+    #hudTop{ top:calc(54px + env(safe-area-inset-top)); }
     .console{ padding:5px 12px; }
     .stat b{ font-size:14px; }
     #dock{ bottom:8px; padding:6px; }
@@ -1982,7 +1985,7 @@ try {
   try { applyLang(store.get('lang', lang) === 'fa' ? 'fa' : 'en'); applyTheme(); } catch (e) {}
   throw err;
 }
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -2981,7 +2984,7 @@ let rafId = 0, lastNow = performance.now(), pageVisible = true;
    Frame time is smoothed (EMA); if we slip under ~45 fps the render scale
    drops a quarter step (never below 1), and it climbs back when there is
    head-room. Heavy 6×6/7×7 sessions stay fluid on weak hardware. */
-const dprTarget = Math.min(window.devicePixelRatio || 1, 2);
+const dprTarget = Math.min(window.devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 2);
 let dprCur = dprTarget, emaDt = 1 / 60, lastTune = 0;
 function applyDPR() {
   renderer.setPixelRatio(dprCur);
@@ -3033,14 +3036,31 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
-let resizeTO = 0;
+  /* Resize without flicker or zoom jumps: the drawing buffer follows
+     the viewport on the next frame (rAF-coalesced, so a resize storm
+     reallocs at most once per frame), while the camera reframe stays
+     debounced — and only runs when the width changed (rotation / window
+     resize). A height-only change is the mobile URL bar showing or
+     hiding; reframing then would reset the user's zoom mid-play. */
+  let resizeTO = 0, resizeQueued = false, lastLayoutW = window.innerWidth;
 window.addEventListener('resize', () => {
+    if (!resizeQueued) {
+      resizeQueued = true;
+      requestAnimationFrame(() => {
+        resizeQueued = false;
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+      });
+    }
   clearTimeout(resizeTO);
   resizeTO = setTimeout(() => {
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    layoutCamera();
-  }, 120);
-});
+      if (window.innerWidth !== lastLayoutW) {
+        lastLayoutW = window.innerWidth;
+        layoutCamera();
+      }
+    }, 120);
+  });
 
 /* --- boot --- */
 buildCube(3);
