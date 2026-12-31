@@ -8,7 +8,7 @@ English | [فارسی](README.FA.md)
 
 Polaris Rubik is a complete, touch-first Rubik's Cube simulator that ships as **one `index.html` file**: no build step, no dependencies to install, no account, no telemetry — and **no network, ever**. The whole Three.js engine and every font are embedded in the file, so it runs 100% offline straight from a double-click. Drag a sticker to twist a layer, drag the background to orbit, pinch or scroll to zoom — the zoom eases smoothly — on a phone in one hand or on a 4K desktop. It speaks **فارسی and English** — one fixed shell, two native readings: not a single control moves while every text, digit and detail flips to its language — and boots **English** and **dark**, offering all **six official WCA cube sizes — 2×2 through 7×7**, a one-tap **auto-solver** with a live progress bar, a solve timer with per-size best records, **previous/next move navigation** (undo & redo), and a **night / day theme** (exactly two modes, never the device's opinion) that reaches all the way into the 3D lighting of the scene. Scrambles and auto-solves run as one fluid cascade, a dragged layer springs into its notch, and the whole motion layer honours `prefers-reduced-motion`. The interface language borrows Rastyar's design whole: chunky ink outlines, hard-offset shadows, frosted glass, a doodle field and drifting aurora.
 
-**V6 · 6 WCA sizes (2×2–7×7) · ≈939 KiB**
+**V6 · 6 WCA sizes (2×2–7×7) · ≈941 KiB**
 
 [![offline 100%](https://img.shields.io/badge/offline-100%25-0b7d72)](#privacy--permissions)
 [![one HTML file](https://img.shields.io/badge/file-one%20HTML-2dd4bf)](#run)
@@ -71,7 +71,7 @@ Auto-solving earns no record — it is the cube performing, not you.
 
 ## What makes it different
 
-- **One file, zero build, zero network** — markup, design system, i18n dictionary, the whole Three.js engine and all fonts live inside a single `index.html` (≈939 KiB); download it, double-click it, play — online or offline.
+- **One file, zero build, zero network** — markup, design system, i18n dictionary, the whole Three.js engine and all fonts live inside a single `index.html` (≈941 KiB); download it, double-click it, play — online or offline.
 - **Six standard WCA sizes, honest scrambles** — 2×2 to 7×7 with scramble lengths close to the official depths (see the table below). The scramble itself is random-move (quarter and half turns), not an official WCA random-state scramble.
 - **A shell that never moves** — every control with one fixed footprint: switching language swaps every label, digit and reading direction — English left-to-right, فارسی right-to-left — without a single box budging. Persian reads genuinely RTL *inside* the fixed chrome: the status dot leads at the reading start, the help sheet anchors its title on the reading side, and the numbers sit pixel-identical in both languages.
 - **Dynamic camera framing** — on every resize, language switch or size change, the camera recomputes its distance so the cube always fits *between* the HUD — portrait phones included — and re-frames glide there instead of teleporting.
@@ -209,7 +209,7 @@ Take the `Polaris-Rubik.html` asset from the **V6** release, or `index.html` str
 
 ```
 Polaris-Rubik/
-├── index.html        ← the whole app (≈939 KiB — engine + fonts embedded, runs offline)
+├── index.html        ← the whole app (≈941 KiB — engine + fonts embedded, runs offline)
 ├── README.md         ← this file (English)
 ├── README.FA.md      ← its Persian twin
 ├── PREVIEW.png       ← hero banner (night theme, English UI)
@@ -292,7 +292,7 @@ Not yet — it is a faithful simulator: scramble, timer, undo, auto-solve, recor
 Scroll or pinch to zoom freely; double-click the background to re-frame perfectly at any time.
 
 **Does it work offline?**
-Completely. The Three.js engine and every font are embedded in the file (that is most of its ≈939 KiB), and the app issues zero network requests from start to finish. Double-click it from a USB stick on a plane — it just works.
+Completely. The Three.js engine and every font are embedded in the file (that is most of its ≈941 KiB), and the app issues zero network requests from start to finish. Double-click it from a USB stick on a plane — it just works.
 
 **Why one HTML file?**
 Because the best toy is the one you can carry: one file, no build, no server, no ceremony — mail it, fork it, host it anywhere.
