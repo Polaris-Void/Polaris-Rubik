@@ -163,13 +163,16 @@
     -webkit-user-select:none; user-select:none;
     -webkit-touch-callout:none;
   }
-  html,body{ height:100%; }
+  html,body{ height:100%; height:100svh; }
   body{
+    position:fixed; inset:0; width:100%;
     font-family:var(--font-body);
     color:var(--text);
     background:var(--bg);
     overflow:hidden;
     overscroll-behavior:none;
+    touch-action:none;
+    text-size-adjust:100%; -webkit-text-size-adjust:100%;
     -webkit-tap-highlight-color:transparent;
   }
 
@@ -209,8 +212,8 @@
   }
 
   /* ---------- 3D stage ---------- */
-  #app{ position:fixed; inset:0; z-index:1; }
-  #app canvas{ display:block; touch-action:none; }
+  #app{ position:fixed; inset:0; height:100%; height:100svh; z-index:1; background:var(--bg); contain:strict; }
+  #app canvas{ position:absolute; inset:0; display:block; width:100%; height:100%; touch-action:none; outline:none; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
   #vignette{
     position:fixed; inset:0; z-index:2; pointer-events:none;
     box-shadow:var(--vignette);
@@ -452,7 +455,7 @@
   }
   #helpOverlay.open{ opacity:1; pointer-events:auto; }
   .sheet{
-    width:min(500px,100%); max-height:min(80vh,660px);
+    width:min(500px,100%); max-height:min(80vh,660px); max-height:min(80svh,660px);
     display:flex; flex-direction:column; overflow:hidden;
     background:var(--surface-2);
     -webkit-backdrop-filter:var(--glass-strong); backdrop-filter:var(--glass-strong);
@@ -467,14 +470,14 @@
     padding:15px 18px; border-bottom:1px solid var(--rim);
   }
   .sheet h3{ font-size:14.5px; font-weight:800; letter-spacing:var(--ls); }
-  .sheet-body{ padding:16px 18px 20px; overflow-y:auto; }
+  .sheet-body{ padding:16px 18px 20px; overflow-y:auto; touch-action:pan-y; overscroll-behavior:contain; }
   .sheet-body h4{
     font-family:var(--font-mono); font-size:9px; font-weight:600;
     letter-spacing:var(--ls-wide); color:var(--dim); text-transform:uppercase;
     margin:4px 0 8px;
   }
   .sheet-body h4 + .table-scroll + h4{ margin-top:18px; }
-  .table-scroll{ overflow-x:auto; }
+  .table-scroll{ overflow-x:auto; touch-action:pan-x pan-y; }
   .sheet table{ width:100%; border-collapse:collapse; font-size:12.5px; }
   .sheet td{
     padding:8px 8px; color:var(--dim);
@@ -566,6 +569,19 @@
     #dock{ bottom:8px; padding:6px; }
     .btn{ height:40px; }
     .btn--solve{ width:48px; height:48px; min-width:48px; }
+  }
+
+
+  /* Android / touch GPUs: backdrop blur + drifting aurora over a canvas
+     that repaints every frame forces a full-screen recomposite and the
+     cube flickers (same fix as Mench/Marpelle). Coarse pointers get
+     near-opaque panels, no aurora, no backdrop blur. */
+  @media (pointer:coarse){
+    :root{ --glass:none; --glass-strong:none; }
+    html[data-theme="dark"]{ --surface:rgba(28,28,34,.94); --surface-2:rgba(24,24,30,.96); }
+    html[data-theme="light"]{ --surface:rgba(255,255,255,.94); --surface-2:rgba(250,250,246,.96); }
+    .aurora{ display:none; }
+    #topbar,.console,#dock,.sheet,.toast,#helpOverlay{ backdrop-filter:none; -webkit-backdrop-filter:none; }
   }
 
   /* ---------- reduced motion ---------- */
@@ -738,6 +754,7 @@
               <tr><td data-i18n="kT">Toggle theme</td><td><kbd>T</kbd></td></tr>
               <tr><td data-i18n="kL">Toggle language</td><td><kbd>L</kbd></td></tr>
               <tr><td data-i18n="kQ">Open help</td><td><kbd>?</kbd></td></tr>
+              <tr><td data-i18n="kCam">Orbit &amp; zoom the camera</td><td><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> <kbd>+</kbd><kbd>−</kbd></td></tr>
             </tbody>
           </table>
         </div>
@@ -1805,6 +1822,7 @@ const I18N = {
     g4: 'دابل‌کلیک روی پس‌زمینه — قاب‌بندی دوبارهٔ دوربین',
     kM: 'به‌هم‌ریختن', kA: 'حل خودکار مکعب', kR: 'بازنشانی', kU: 'برگرداندن آخرین حرکت',
     kY: 'جلو بردن حرکتِ برگردانده', kT: 'تغییر تم', kL: 'تغییر زبان', kQ: 'باز کردن راهنما',
+    kCam: 'چرخش و زوم دوربین',
     n1: 'اندازه‌ها همان شش اندازهٔ رسمی WCA است (۲×۲ تا ۷×۷) و تعداد حرکت‌های به‌هم‌ریزی نزدیک به عمق رسمی است؛ اما خود به‌هم‌ریزی تصادفیِ حرکتی است، نه اسکرامبل رسمی حالت-تصادفی WCA.',
     n2: 'حل‌کردن با برگرداندنِ به‌هم‌ریزی رکورد نمی‌سازد؛ فقط حل واقعی بعد از به‌هم‌ریزی ثبت می‌شود.',
     n3: 'رکوردها برای هر اندازهٔ مکعب جدا ذخیره می‌شوند.',
@@ -1831,6 +1849,7 @@ const I18N = {
     g4: 'Double-click the background — re-frame the camera',
     kM: 'Scramble', kA: 'Auto-solve the cube', kR: 'Reset', kU: 'Undo last move',
     kY: 'Redo the undone move', kT: 'Toggle theme', kL: 'Toggle language', kQ: 'Open help',
+    kCam: 'Orbit & zoom the camera',
     n1: 'Sizes are the six official WCA sizes (2×2–7×7) and scramble lengths are close to the official depths, but the scramble itself is random-move, not an official WCA random-state scramble.',
     n2: 'Rewinding your way back to solved earns no record; only a real solve after a real scramble counts.',
     n3: 'Best records are stored per cube size.',
@@ -1985,10 +2004,14 @@ try {
   try { applyLang(store.get('lang', lang) === 'fa' ? 'fa' : 'en'); applyTheme(); } catch (e) {}
   throw err;
 }
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 2));
-renderer.setSize(window.innerWidth, window.innerHeight);
+const coarsePointer = matchMedia('(pointer: coarse)').matches;
+const dprCap = (w, h) => Math.max(.75, Math.min(window.devicePixelRatio || 1, coarsePointer ? 1.5 : 2,
+  Math.sqrt((coarsePointer ? 26e5 : 83e5) / Math.max(1, w * h))));
+renderer.setPixelRatio(dprCap(window.innerWidth, window.innerHeight));
+renderer.domElement.setAttribute('aria-label', '3D Rubik cube');
+renderer.setSize(window.innerWidth, window.innerHeight, false); /* CSS 100% owns display size */
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = coarsePointer ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.12;
 app.appendChild(renderer.domElement);
@@ -2163,7 +2186,7 @@ window.addEventListener('wheel', (e) => {
   if (e.target !== renderer.domElement) return;    /* UI scrolls normally */
   e.preventDefault(); e.stopPropagation();         /* keep OrbitControls out of it */
   cancelCameraTween();                             /* zooming takes over from any camera glide */
-  const dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+  const dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaMode === 2 ? e.deltaY * window.innerHeight : e.deltaY;
   zoomGoal = THREE.MathUtils.clamp(zoomGoal * Math.exp(dy * 0.00125),
                                    controls.minDistance, controls.maxDistance);
 }, { capture: true, passive: false });
@@ -2271,6 +2294,8 @@ const SNAP = Math.PI / 2;
 
 let activeDrag = null;      /* layer-drag in progress */
 const activePointers = new Set();   /* every pointer currently down on the canvas */
+const pointerPos = new Map();       /* pointerId -> {x, y}, for pinch takeover */
+let pinchState = null;              /* two-finger zoom that started on the cube */
 let busy = false;          /* input locked during animations */
 
 const AXIS_VEC = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 1, 0), z: new THREE.Vector3(0, 0, 1) };
@@ -2298,7 +2323,27 @@ function setNDC(e) {
 function startDrag(e) {
   const firstPointer = activePointers.size === 0;
   activePointers.add(e.pointerId);
-  if (busy || e.button !== 0 || !firstPointer || activeDrag) return;   /* 2nd finger never hijacks */
+  pointerPos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  /* Pinch takeover: the first finger landed on the cube (layer-drag armed,
+     OrbitControls disabled), so OrbitControls never sees the second finger
+     and two-finger zoom would do nothing. If the layer drag has not
+     committed yet, cancel it and zoom from the finger distance instead:
+     spread = zoom in, pinch = zoom out, through the same eased zoomGoal
+     the wheel uses. */
+  if (activePointers.size === 2 && activeDrag && !activeDrag.committed && !pinchState) {
+    const pts = [...pointerPos.values()];
+    activeDrag = null;
+    controls.enabled = false;   /* stay off until every finger lifts: no orbit jump */
+    cancelCameraTween();
+    pinchState = {
+      ids: [...activePointers],
+      d0: Math.max(1, Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y)),
+      cam0: camera.position.distanceTo(controls.target),
+    };
+    if (zoomCur <= 0) zoomCur = pinchState.cam0;
+    return;
+  }
+  if (busy || e.button !== 0 || !firstPointer || activeDrag) return;   /* 2nd finger never hijacks a turn */
   setNDC(e);
   raycaster.setFromCamera(ndc, camera);
   const hits = raycaster.intersectObjects(cubies, false);
@@ -2370,11 +2415,14 @@ function updateDrag(e) {
 
 function endDrag(e) {
   activePointers.delete(e.pointerId);
+  pointerPos.delete(e.pointerId);
+  if (pinchState && pinchState.ids.includes(e.pointerId)) pinchState = null;
+  if (activePointers.size === 0) controls.enabled = true;
   if (!activeDrag || e.pointerId !== activeDrag.pointerId) return;
   const d = activeDrag;
   activeDrag = null;
   try { renderer.domElement.releasePointerCapture(e.pointerId); } catch (err) {}
-  controls.enabled = true;
+  controls.enabled = activePointers.size === 0;
 
   if (!d.committed) return;                 /* simple click: no turn */
 
@@ -2398,6 +2446,16 @@ function endDrag(e) {
 
 renderer.domElement.addEventListener('pointerdown', startDrag);
 window.addEventListener('pointermove', (e) => {
+  if (pointerPos.has(e.pointerId)) pointerPos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pinchState) {
+    const a = pointerPos.get(pinchState.ids[0]), b = pointerPos.get(pinchState.ids[1]);
+    if (a && b) {
+      const d = Math.max(1, Math.hypot(a.x - b.x, a.y - b.y));
+      zoomGoal = THREE.MathUtils.clamp(pinchState.cam0 * pinchState.d0 / d,
+                                       controls.minDistance, controls.maxDistance);
+    }
+    return;
+  }
   if (activeDrag && e.pointerId === activeDrag.pointerId) {
     if (!activeDrag.committed) {
       const th = e.pointerType === 'touch' ? 16 : 12;              /* px before a drag counts */
@@ -2959,20 +3017,53 @@ helpOverlay.addEventListener('click', (e) => { if (e.target === helpOverlay) clo
 
 /* --- keyboard --- */
 window.addEventListener('keydown', (e) => {
+  /* physical codes (e.code): shortcuts work on a Persian layout too */
   const mod = e.ctrlKey || e.metaKey;
-  if (mod && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
-  if (mod && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); return; }
+  if (mod && e.code === 'KeyZ') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
+  if (mod && e.code === 'KeyY') { e.preventDefault(); redo(); return; }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  const k = e.key.toLowerCase();
-  if (k === 'm' || k === 's') scramble();
-  else if (k === 'a') autoSolve();
-  else if (k === 'r') resetCube();
-  else if (k === 'u') undo();
-  else if (k === 'y') redo();
-  else if (k === 't' && !e.repeat) themeBtn.click();
-  else if (k === 'l' && !e.repeat) langBtn.click();
-  else if (k === '?' || k === 'h') helpOverlay.classList.contains('open') ? closeHelp() : openHelp();
-  else if (k === 'escape' && helpOverlay.classList.contains('open')) closeHelp();
+  const tag = e.target && e.target.tagName;
+  if (/INPUT|TEXTAREA|SELECT/.test(tag || '')) return;
+  if (e.key === 'Escape' && helpOverlay.classList.contains('open')) { closeHelp(); return; }
+  if (helpOverlay.classList.contains('open')) {
+    if ((e.key === '?' || e.code === 'KeyH') && !e.repeat) closeHelp();
+    return;   /* the sheet owns the keyboard: arrows scroll it */
+  }
+  /* camera keys: arrows orbit/tilt, +/\u2212 zoom (same scheme as the board games) */
+  const orbitKey = (dAz, dPol) => {
+    cancelCameraTween();
+    const sph = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+    sph.theta += dAz;
+    sph.phi = THREE.MathUtils.clamp(sph.phi + dPol, controls.minPolarAngle, controls.maxPolarAngle);
+    camera.position.setFromSpherical(sph).add(controls.target);
+    camera.lookAt(controls.target);
+  };
+  const zoomKey = f => {
+    cancelCameraTween();
+    const cur = zoomGoal > 0 ? zoomGoal : camera.position.distanceTo(controls.target);
+    zoomGoal = THREE.MathUtils.clamp(cur * f, controls.minDistance, controls.maxDistance);
+    if (zoomCur <= 0) zoomCur = camera.position.distanceTo(controls.target);
+  };
+  switch (e.code) {
+    case 'ArrowLeft':  e.preventDefault(); orbitKey(.22, 0); return;
+    case 'ArrowRight': e.preventDefault(); orbitKey(-.22, 0); return;
+    case 'ArrowUp':    e.preventDefault(); orbitKey(0, -.12); return;
+    case 'ArrowDown':  e.preventDefault(); orbitKey(0, .12); return;
+    case 'Equal': case 'NumpadAdd':      e.preventDefault(); zoomKey(.88); return;
+    case 'Minus': case 'NumpadSubtract': e.preventDefault(); zoomKey(1.14); return;
+  }
+  if (e.repeat) return;   /* holding a letter must not scramble/reset on loop */
+  switch (e.code) {
+    case 'KeyM': case 'KeyS': scramble(); break;
+    case 'KeyA': autoSolve(); break;
+    case 'KeyR': resetCube(); break;
+    case 'KeyU': undo(); break;
+    case 'KeyY': redo(); break;
+    case 'KeyT': themeBtn.click(); break;
+    case 'KeyL': langBtn.click(); break;
+    case 'KeyH': openHelp(); break;
+    default: if (e.key === '?') openHelp();
+  }
 });
 
 /* =====================================================================================
@@ -2984,11 +3075,11 @@ let rafId = 0, lastNow = performance.now(), pageVisible = true;
    Frame time is smoothed (EMA); if we slip under ~45 fps the render scale
    drops a quarter step (never below 1), and it climbs back when there is
    head-room. Heavy 6×6/7×7 sessions stay fluid on weak hardware. */
-const dprTarget = Math.min(window.devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 2);
+const dprTarget = dprCap(window.innerWidth, window.innerHeight);
 let dprCur = dprTarget, emaDt = 1 / 60, lastTune = 0;
 function applyDPR() {
   renderer.setPixelRatio(dprCur);
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setSize(window.innerWidth, window.innerHeight, false); /* CSS 100% owns display size */
 }
 function tuneQuality(rawDt, now) {
   if (rawDt > 0 && rawDt < 0.4) emaDt = emaDt * 0.92 + rawDt * 0.08;
@@ -3043,15 +3134,24 @@ document.addEventListener('visibilitychange', () => {
      resize). A height-only change is the mobile URL bar showing or
      hiding; reframing then would reset the user's zoom mid-play. */
   let resizeTO = 0, resizeQueued = false, lastLayoutW = window.innerWidth;
+  let lastSizeW = window.innerWidth, lastSizeH = window.innerHeight;
+  const applyResize = force => {
+    const w = window.innerWidth, h = window.innerHeight;
+    /* Android URL bar show/hide is a height-only resize: reallocating the
+       drawing buffer for it clears the canvas and jumps the cube. The
+       stage is 100svh, so keeping the stable buffer stretches nothing;
+       real resizes change the width, are much taller, or arrive forced
+       (rotation). Same guard as Mench/Marpelle. */
+    if (!force && coarsePointer && w === lastSizeW && Math.abs(h - lastSizeH) <= 200) return;
+    lastSizeW = w; lastSizeH = h;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  };
 window.addEventListener('resize', () => {
     if (!resizeQueued) {
       resizeQueued = true;
-      requestAnimationFrame(() => {
-        resizeQueued = false;
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-      });
+      requestAnimationFrame(() => { resizeQueued = false; applyResize(false); });
     }
   clearTimeout(resizeTO);
   resizeTO = setTimeout(() => {
@@ -3061,6 +3161,9 @@ window.addEventListener('resize', () => {
       }
     }, 120);
   });
+window.addEventListener('orientationchange', () => {
+    requestAnimationFrame(() => { applyResize(true); lastLayoutW = window.innerWidth; layoutCamera(); });
+  }, { passive: true });
 
 /* --- boot --- */
 buildCube(3);
